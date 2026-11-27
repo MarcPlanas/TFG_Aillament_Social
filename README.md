@@ -7,6 +7,7 @@ Projecte de treball de final de grau basat en les dades de l'enquesta europea so
 ```text
 biblioteca/
   01_exploracio_dades.ipynb  # Exploracio i neteja inicial de les dades
+  02_preprocessament_K-mean.ipynb  # Estandarditzacio i execucio de K-means
 codis/                       # Programacio i analisis futurs
 data/
   raw/
@@ -31,14 +32,16 @@ El projecte inclou tres fitxers originals:
 
 Els dos CSV tenen les mateixes 208 columnes i 25.646 files. La diferencia principal es que el fitxer `labels` facilita la lectura i el fitxer `values` conserva una representacio codificada mes adequada per a certs calculs.
 
-La carpeta `data/processed/` esta reservada per a versions netes o derivades. El cod actual no escriu automaticament cap fitxer en aquesta carpeta.
+La carpeta `data/processed/` conté les versions netes o derivades. El notebook d'exploracio genera `eu_loneliness_survey_eu27_processades.csv` eliminant les files de `values_kmeans` que contenen els codis especials `997`, `998` o `999`.
+
+El notebook `biblioteca/02_preprocessament_K-mean.ipynb` classifica la puntuació dels sis ítems De Jong Gierveld (DJG) en tres categories: 0–1 «Not lonely», 2–4 «Moderate loneliness» i 5–6 «Severe loneliness». Exclou aquests sis ítems dels predictors, divideix les dades en entrenament i prova, estandarditza els predictors i ajusta K-means una vegada amb tres clústers. Com que els identificadors dels clústers no són etiquetes, assigna els clústers a les tres categories amb una correspondència única que maximitza els encerts a l'entrenament. Calcula accuracy global, precision, recall i fall-out per categoria al conjunt de prova, així com la matriu de confusió. Al final, mostra una projecció PCA en dues dimensions dels clústers i els centroides. K-means és no supervisat; aquestes mètriques comparen els clústers amb les categories DJG i no el converteixen en un classificador supervisat.
 
 ## Requisits
 
 - Windows, macOS o Linux.
 - Python 3.10 o posterior recomanat.
 - Jupyter Notebook o JupyterLab i VS Code amb l'extensio Python i l'extensio Jupyter.
-- Paquets principals: `pandas`, `jupyter` i `ipykernel`.
+- Paquets principals: `pandas`, `scikit-learn`, `scipy`, `matplotlib`, `jupyter` i `ipykernel`.
 
 ## Configuracio de l'entorn
 
@@ -50,7 +53,7 @@ Obriu una terminal a l'arrel del projecte i creeu un entorn virtual.
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install pandas jupyter ipykernel
+python -m pip install pandas scikit-learn scipy matplotlib jupyter ipykernel
 python -m ipykernel install --user --name tfg-aillament --display-name "Python (TFG aillament)"
 ```
 
@@ -67,7 +70,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install pandas jupyter ipykernel
+python -m pip install pandas scikit-learn scipy matplotlib jupyter ipykernel
 python -m ipykernel install --user --name tfg-aillament --display-name "Python (TFG aillament)"
 ```
 
@@ -77,7 +80,7 @@ Amb VS Code:
 
 1. Obriu la carpeta arrel del projecte.
 2. Seleccioneu el kernel **Python (TFG aillament)** al notebook.
-3. Obriu `biblioteca/01_exploracio_dades.ipynb`.
+3. Obriu el notebook que voleu executar: `biblioteca/01_exploracio_dades.ipynb` per explorar i preparar les dades, o `biblioteca/02_preprocessament_K-mean.ipynb` per executar K-means.
 4. Executeu les cel·les amb `Majuscules + Enter` o amb **Run All**.
 
 També podeu executar el notebook amb JupyterLab des de l'arrel del projecte:
@@ -86,7 +89,7 @@ També podeu executar el notebook amb JupyterLab des de l'arrel del projecte:
 jupyter lab
 ```
 
-Després, obriu `biblioteca/01_exploracio_dades.ipynb` i executeu totes les cel·les.
+Després, obriu el notebook desitjat a JupyterLab i executeu-ne les cel·les.
 
 El notebook cerca l'arrel del projecte pujant per les carpetes pares fins a trobar `data/raw`. Per aquesta rao es pot obrir des de VS Code o Jupyter sense haver de canviar manualment el directori actual.
 
