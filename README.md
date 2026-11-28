@@ -8,6 +8,7 @@ Projecte de treball de final de grau basat en les dades de l'enquesta europea so
 biblioteca/
   01_exploracio_dades.ipynb  # Exploracio i neteja inicial de les dades
   02_preprocessament_K-mean.ipynb  # Estandarditzacio i execucio de K-means
+  02_preprocessament_K-mean_2Clusters.ipynb  # Variant amb dos clústers
 codis/                       # Programacio i analisis futurs
 data/
   raw/
@@ -34,7 +35,9 @@ Els dos CSV tenen les mateixes 208 columnes i 25.646 files. La diferencia princi
 
 La carpeta `data/processed/` conté les versions netes o derivades. El notebook d'exploracio genera `eu_loneliness_survey_eu27_processades.csv` eliminant les files de `values_kmeans` que contenen els codis especials `997`, `998` o `999`.
 
-El notebook `biblioteca/02_preprocessament_K-mean.ipynb` classifica la puntuació dels sis ítems De Jong Gierveld (DJG) en tres categories: 0–1 «Not lonely», 2–4 «Moderate loneliness» i 5–6 «Severe loneliness». Exclou aquests sis ítems dels predictors, divideix les dades en entrenament i prova, estandarditza els predictors i ajusta K-means una vegada amb tres clústers. Com que els identificadors dels clústers no són etiquetes, assigna els clústers a les tres categories amb una correspondència única que maximitza els encerts a l'entrenament. Calcula accuracy global, precision, recall i fall-out per categoria al conjunt de prova, així com la matriu de confusió. Al final, mostra una projecció PCA en dues dimensions dels clústers i els centroides. K-means és no supervisat; aquestes mètriques comparen els clústers amb les categories DJG i no el converteixen en un classificador supervisat.
+El notebook `biblioteca/02_preprocessament_K-mean.ipynb` classifica la puntuació dels sis ítems De Jong Gierveld (DJG) en tres categories: 0–1 «Not lonely», 2–4 «Moderate loneliness» i 5–6 «Severe loneliness». Exclou aquests sis ítems dels predictors, divideix les dades en entrenament i prova, estandarditza els predictors i ajusta K-means una vegada amb tres clústers. Com que els identificadors dels clústers no són etiquetes, assigna els clústers a les tres categories amb una correspondència única que maximitza els encerts a l'entrenament. Calcula accuracy global, precision, recall i fall-out per categoria al conjunt de prova, així com la matriu de confusió. També mostra una projecció PCA en dues dimensions dels clústers i una anàlisi de les variables que més contribueixen a separar-los segons els centroides estandarditzats. K-means és no supervisat; aquestes mètriques comparen els clústers amb les categories DJG i no el converteixen en un classificador supervisat.
+
+El notebook `biblioteca/02_preprocessament_K-mean_2Clusters.ipynb` és una variant amb `k=2` i dues categories DJG: 0–1 «Not lonely» i 2–6 «Lonely». Exclou els sis ítems DJG dels predictors i calcula les mètriques binàries al conjunt de prova.
 
 ## Requisits
 
