@@ -39,6 +39,8 @@ El notebook `biblioteca/02_preprocessament_K-mean.ipynb` classifica la puntuaci�
 
 El notebook `biblioteca/02_preprocessament_K-mean_2Clusters.ipynb` és una variant amb `k=2` i dues categories DJG: 0–1 «Not lonely» i 2–6 «Lonely». Exclou els sis ítems DJG dels predictors i calcula les mètriques binàries al conjunt de prova.
 
+El notebook `biblioteca/04_preprocessament_DBSCAN_djg.ipynb` adapta l'anàlisi DJG a DBSCAN i compara les dues seleccions de predictors. DBSCAN pot generar qualsevol nombre de clústers i soroll; els registres de prova s'assignen al punt nucli d'entrenament més proper dins d'`eps`. Les mètriques s'apliquen només als registres assignats i cal interpretar-les juntament amb la cobertura.
+
 ## Requisits
 
 - Windows, macOS o Linux.
